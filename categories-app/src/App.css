@@ -1,0 +1,100 @@
+/* ========================================================= */
+/* ESTILOS GENERALES Y TÍTULO */
+/* ========================================================= */
+.categories-container {
+  max-width: 900px; /* Ancho máximo similar a la foto */
+  margin: 40px auto; /* Centrar y añadir espacio */
+  padding: 0 15px;
+  text-align: center;
+}
+
+.categories-title {
+  font-family: sans-serif;
+  font-size: 1.1em;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 50px;
+  position: relative;
+  display: inline-block; /* Para que la línea debajo funcione */
+}
+
+/* Línea sutil debajo del título */
+.categories-title::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -10px; /* Ajustar posición */
+  transform: translateX(-50%);
+  width: 50px; 
+  height: 1px;
+  background-color: #000;
+}
+
+
+/* ========================================================= */
+/* CUADRÍCULA (Layout de la primera imagen) */
+/* ========================================================= */
+
+.categories-layout {
+  display: grid;
+  /* Define las columnas: dos columnas de igual ancho */
+  grid-template-columns: 1fr 1fr; 
+  gap: 10px; /* Espacio entre las tarjetas */
+}
+
+/* El elemento 'card-wrapper' es el que controla el espacio en la cuadrícula */
+.card-wrapper {
+    /* Por defecto, todos ocupan 1 columna y 1 fila */
+    grid-column: span 1;
+    grid-row: span 1;
+}
+
+
+/* ========================================================= */
+/* TARJETA INDIVIDUAL (CategoryCard.tsx) */
+/* ========================================================= */
+.category-card {
+  position: relative;
+  overflow: hidden;
+  height: 100%; /* Asegura que la tarjeta llene el contenedor */
+  background-color: #f7f7f7; /* Fondo sutil */
+}
+
+.category-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover; /* Asegura que la imagen cubra el área sin deformarse */
+}
+
+.category-name-box {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  background-color: white; /* Fondo blanco como en la foto 1 */
+  padding: 6px 10px;
+  font-family: sans-serif;
+  font-size: 0.7em;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+/* Botón 'LOAD MORE' */
+.load-more-button {
+  margin-top: 50px;
+  padding: 12px 30px;
+  background-color: white;
+  color: black;
+  border: 1px solid #ccc;
+  cursor: pointer;
+  font-family: sans-serif;
+  font-size: 0.75em;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.load-more-button:hover {
+  background-color: #f0f0f0;
+}
